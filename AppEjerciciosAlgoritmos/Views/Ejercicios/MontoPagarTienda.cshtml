@@ -1,0 +1,59 @@
+﻿@model AppEjerciciosAlgoritmos.Models.Tienda;
+
+@{
+    ViewData["Title"] = "Monto a Pagar en la Tienda";
+}
+
+<form asp-action="MontoPagarTienda" method="post">
+    <div class="card">
+        <div class="card-header">
+            Tienda de abarrotes
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="producto-addon">
+                        <i class="fa-solid fa-store"></i>
+                    </span>
+                    <input asp-for="Producto" type="text" class="form-control" placeholder="Producto" aria-label="Producto" aria-describedby="producto-addon">
+                </div>
+                <span asp-validation-for="Producto" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="cantidad-addon">
+                        <i class="fa-solid fa-arrow-down-short-wide"></i>
+                    </span>
+                    <input asp-for="Cantidad" type="number" class="form-control" placeholder="Cantidad" aria-label="Cantidad" aria-describedby="cantidad-addon" min="0" step="1">
+                </div>
+                <span asp-validation-for="Cantidad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="precio-addon">
+                        <i class="fa-solid fa-tag"></i>
+                    </span>
+                    <input asp-for="Precio" type="number" class="form-control" placeholder="Precio" aria-label="Precio" aria-describedby="precio-addon" min="0" step="0.01">
+                </div>
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Enviar
+                </button>
+            </div>
+            @if (ViewBag != null)
+            {
+                <div class="alert-success mt-2">
+                    @ViewBag.Resultado
+                </div>
+            }
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

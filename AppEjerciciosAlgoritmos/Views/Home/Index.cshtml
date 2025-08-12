@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Página de Inicio";
+}
+
+<!-- Contenedor principal con un fondo claro y sombra para destacar -->
+<div class="p-5 mb-4 bg-light rounded-3 shadow-lg">
+    <div class="container-fluid py-5 text-center">
+
+        <!-- Título principal -->
+        <h1 class="display-4 fw-bold">Bienvenido a la App de Ejercicios</h1>
+
+        <!-- Imagen de matemáticas -->
+        <img src="~/img/matematicas.png" alt="Ejercicios de Matemáticas y Algoritmos" class="img-fluid my-4" style="max-width: 250px; border-radius: 15px;" />
+
+        <!-- Párrafo descriptivo -->
+        <p class="fs-4 col-md-10 mx-auto">
+            Esta aplicación te permite resolver diferentes problemas de lógica y algoritmos de forma rápida e interactiva.
+        </p>
+
+        <p class="lead text-muted">
+            Para empezar, selecciona una opción del menú <kbd><i class="fas fa-list-check"></i> Ejercicios</kbd> en la barra de navegación superior.
+        </p>
+
+        <!-- Botón de "Llamada a la acción" que lleva al primer ejercicio -->
+        <a class="btn btn-primary btn-lg mt-3" asp-controller="Ejercicios" asp-action="ConvertirAMetros">
+            <i class="fas fa-play"></i> Ir al primer ejercicio
+        </a>
+    </div>
+</div>
+
+<div class="row text-center mt-4">
+    <div class="col">
+        <p class="lead">@User.Identity.Name</p>
+        <p>Fecha: @DateTime.Now.ToString("dd/MM/yyyy")</p>
+    </div>
+</div>

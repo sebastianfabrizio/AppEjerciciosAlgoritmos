@@ -1,0 +1,60 @@
+﻿@model AppEjerciciosAlgoritmos.Models.EmpresaTextil
+@{
+    ViewData["Title"] = "Conversor de Unidades Textiles";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title h4 mb-0">@ViewData["Title"]</h1>
+        </div>
+        <div class="card-body">
+            <p class="card-text">
+                Ingrese el nombre del cliente y la cantidad de tela en metros para obtener las conversiones a centímetros, pulgadas, pies y yardas.
+            </p>
+
+            <form asp-action="ConvertirAMetros" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NomCliente" class="form-label"></label>
+                    <input asp-for="NomCliente" class="form-control" placeholder="Ej: Textil Los Andes S.A." />
+                    <span asp-validation-for="NomCliente" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Metros" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="Metros" class="form-control" placeholder="Ej: 15.5" />
+                        <span class="input-group-text">m</span>
+                    </div>
+                    <span asp-validation-for="Metros" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-ruler-combined"></i> Convertir Medidas
+                    </button>
+                </div>
+            </form>
+            @if (ViewBag.Resultado != null)
+            {
+                <hr class="my-4" />
+                <div id="resultado" class="alert alert-success" role="alert">
+                    <h4 class="alert-heading">¡Conversión Exitosa!</h4>
+                    <p>
+                        @Html.Raw(ViewBag.Resultado.ToString().Replace("\n", "<br />"))
+                    </p>
+                </div>
+            }
+        </div>
+        <div class="card-footer text-muted text-center">
+            Aplicación de Algoritmos - Empresa Textil
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
